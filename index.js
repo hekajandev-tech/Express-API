@@ -70,16 +70,14 @@ let products = [
 
 //get products
 app.get("/products", (req, res) => {
-    res.send(products)
+    res.json(products)
 });
 
 //post products
 app.post("/products", (req, res) => {
     products.push({ id: products.length + 1, name, price })
     const { name, price } = req.body;
-    console.log(`Product name is ${name}`)
     res.json({ message: "User Created" });
-    console.log(users)
 });
 
 //get products/productID
